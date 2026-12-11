@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a nonnegative integer $n$, let $\\mathcal P(n)$ be the set of ordinary partitions of $n$.",
+      "id": "ordinary-partitions-at-each-total",
+      "lean_fragment": "∀ n : ℕ,\n    let OneGap := {p : Nat.Partition n //",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\lambda\\in\\mathcal P(n)$, write $L(\\lambda)$ for its largest part and $m_r(\\lambda)$ for the multiplicity of the part size $r$. Set $L(\\varnothing)=0$. A missing integer is a positive integer $r<L(\\lambda)$ with $m_r(\\lambda)=0$.\n\nLet $A_n$ consist of the partitions in $\\mathcal P(n)$ with exactly one missing integer.",
+      "id": "largest-part-and-one-missing-size",
+      "lean_fragment": "let OneGap := {p : Nat.Partition n //\n      ((Finset.Ico 1 (p.parts.toFinset.sup id)).filter\n        (fun r => p.parts.count r = 0)).card = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_n$ consist of those with exactly one part size of multiplicity two and every other occurring part size of multiplicity one.",
+      "id": "exactly-one-doubled-size",
+      "lean_fragment": "let OneDouble := {p : Nat.Partition n //\n      ∃ r : ℕ, 0 < r ∧ p.parts.count r = 2 ∧\n        ∀ s : ℕ, s ≠ r → p.parts.count s ≤ 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $n\\ge 0$, prove that Ferrers diagram transposition gives a bijection $A_n\\to B_n$, with inverse also given by transposition.",
+      "id": "forward-bijection",
+      "lean_fragment": "Nonempty {e : OneGap ≃ OneDouble //\n      (∀ p : OneGap, (e p).1 = p.1.conjugate)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with inverse also given by transposition.",
+      "id": "inverse-is-transposition",
+      "lean_fragment": "(∀ p : OneDouble, (e.symm p).1 = p.1.conjugate)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here transposition sends $\\lambda$ to its conjugate $\\lambda^{\\mathsf T}$, whose $i$-th part is the number of parts of $\\lambda$ that are at least $i$, for $1\\le i\\le L(\\lambda)$.",
+      "id": "definition-of-ferrers-transposition",
+      "lean_fragment": "(∀ p : OneGap, (e p).1 = p.1.conjugate) ∧\n      (∀ p : OneDouble, (e.symm p).1 = p.1.conjugate)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameter $n$ ranges over all nonnegative integers. Parts are positive, and repeated parts count with multiplicity. The unique missing size is strictly below the largest part. At $n=0$ both families are empty.",
+      "id": "zero-and-part-boundaries",
+      "lean_fragment": "∀ n : ℕ,\n    let OneGap := {p : Nat.Partition n //\n      ((Finset.Ico 1 (p.parts.toFinset.sup id)).filter\n        (fun r => p.parts.count r = 0)).card = 1}\n    let OneDouble := {p : Nat.Partition n //\n      ∃ r : ℕ, 0 < r ∧ p.parts.count r = 2 ∧\n        ∀ s : ℕ, s ≠ r → p.parts.count s ≤ 1}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6ed31e6ef00313bb4dc55177078058f72bd7f3b9",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for an equivalence between these families at each fixed size. It nominates Ferrers diagram transposition for both directions and makes both pointwise identifications explicit.",
+      "credit": "Subhash Chand Bhoria, Pramod Eyyunni, and Subhrangsu Santra proved the counting identity by generating functions and asked for a bijective proof in the first paragraph of the concluding remarks. They cite the On-Line Encyclopedia of Integer Sequences for the repeated-part counts. The direction requirements for conjugation record the formalization’s chosen map.",
+      "motivation": "The original authors asked for a direct bijective explanation of why, at every size, ordinary partitions with exactly one missing positive size below the largest part are as numerous as partitions with exactly one part size appearing twice and all other occurring sizes appearing once.",
+      "statement": "For a nonnegative integer $n$, let $\\mathcal P(n)$ be the set of ordinary partitions of $n$. For $\\lambda\\in\\mathcal P(n)$, write $L(\\lambda)$ for its largest part and $m_r(\\lambda)$ for the multiplicity of the part size $r$. Set $L(\\varnothing)=0$. A missing integer is a positive integer $r<L(\\lambda)$ with $m_r(\\lambda)=0$.\n\nLet $A_n$ consist of the partitions in $\\mathcal P(n)$ with exactly one missing integer. Let $B_n$ consist of those with exactly one part size of multiplicity two and every other occurring part size of multiplicity one. The authors ask for a bijective proof of the counting identity for these two families.\n\nFor every $n\\ge 0$, prove that Ferrers diagram transposition gives a bijection $A_n\\to B_n$, with inverse also given by transposition. Here transposition sends $\\lambda$ to its conjugate $\\lambda^{\\mathsf T}$, whose $i$-th part is the number of parts of $\\lambda$ that are at least $i$, for $1\\le i\\le L(\\lambda)$.",
+      "title": "A bijection for partitions with exactly one missing integer"
+    },
+    "zh": {
+      "contribution": "形式化陈述在每个固定总和下要求构造这两族分拆之间的双射，指定费雷尔斯图转置作为正向与逆向映射，并逐点写明两方向的作用。",
+      "credit": "Subhash Chand Bhoria、Pramod Eyyunni 和 Subhrangsu Santra 用生成函数证明了计数恒等式，并在结语首段请求双射证明。他们引用整数数列在线百科作为重复部件一侧的数列来源。共轭映射的正逆方向由本站形式化陈述指定。",
+      "motivation": "原作者请求给出直接的双射解释，说明在每个分拆总和下，严格小于最大部件的正整数恰好缺一个的普通分拆，与恰有一种部件大小出现两次且其余出现的大小各出现一次的普通分拆为何等势。",
+      "statement": "对非负整数 $n$，记 $\\mathcal P(n)$ 为 $n$ 的普通分拆集合。对 $\\lambda\\in\\mathcal P(n)$，记 $L(\\lambda)$ 为最大部件，$m_r(\\lambda)$ 为部件大小 $r$ 的重数。约定 $L(\\varnothing)=0$。若正整数 $r$ 满足 $r<L(\\lambda)$ 且 $m_r(\\lambda)=0$，就称 $r$ 为一个缺失整数。\n\n令 $A_n$ 为 $\\mathcal P(n)$ 中恰好缺一个整数的分拆集合。令 $B_n$ 为恰有一种部件大小出现两次、其余出现的部件大小各出现一次的分拆集合。原作者请求为这两族分拆的计数恒等式给出双射证明。\n\n证明对每个 $n\\ge 0$，费雷尔斯图转置给出双射 $A_n\\to B_n$，且其逆映射也是转置。转置把 $\\lambda$ 送到共轭分拆 $\\lambda^{\\mathsf T}$。对 $1\\le i\\le L(\\lambda)$，其第 $i$ 个部件等于 $\\lambda$ 中大小至少为 $i$ 的部件个数。",
+      "title": "恰好缺一个整数的分拆的双射证明"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-061441-7F86-BijectionForPartitionsWithExactlyOneMissingInteger",
+  "review_scope": {
+    "boundary_cases": "The empty partition has maximum zero and no positive part. Both families are empty at total zero. The upper endpoint of the missing-size interval is excluded at every size.",
+    "correspondence": {
+      "conclusion": "At every size the two subtypes admit a bijection whose forward and inverse maps both have the underlying conjugate partition.",
+      "correspondence": "The cardinality of the filtered half-open interval counts absent positive sizes. The multiset count and uniqueness conditions define the repeated size. The subtype of equivalences fixes the maps on underlying partitions.",
+      "definitions": "The native ordinary partition has positive parts with multiplicities. One family has exactly one absent positive size below its largest part. The other has exactly one occurring size of multiplicity two with other occurring sizes distinct.",
+      "hypotheses": "The total size is any natural number. Both carriers use that same size. No extra threshold, parity condition or marking is imposed.",
+      "reviewer": "site-review-U1E5qwOmEFIBM-Gd8PNX9mYvABK85j43DgyuX_XlaL8",
+      "scope": "This is the ordinary partition request about Corollary Two dot Four. The authors ask for a bijective proof and the frozen formulation nominates transposition as an explicit map for the entire requested scope.",
+      "source_statement": "In version one, page sixteen asks for a bijective proof of Corollary Two dot Four. Page three identifies the two families and pages six and seven give the generating-function proof of their counting identity."
+    },
+    "dependencies": "The target uses Mathlib for natural partitions, multiset counts, finite sets, native partition conjugation and equivalence. The source generating functions establish the earlier counting identity.",
+    "domains": "The universal quantifier ranges over natural totals. The missing-size and multiplicity variables are natural part sizes and the members of each carrier are unrestricted ordinary partitions.",
+    "nonvacuity": "The source lists four members of each family at total seven. Empty carriers at total zero admit the unique empty equivalence with vacuous pointwise conditions.",
+    "preparer": "site-publication-6ed31e6ef00313bb4dc55177078058f72bd7f3b9",
+    "reviewer": "site-review-U1E5qwOmEFIBM-Gd8PNX9mYvABK85j43DgyuX_XlaL8",
+    "source_sha256": "22ab4d0a1d19f3e80d95b4afc58f72b0be00772977ee30e836ff19246f946486",
+    "target_digest": "c81483ace961f0944608aa20041e0f65392b55fe96132070b5226e4df8b8200b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Subhash Chand Bhoria",
+      "Pramod Eyyunni",
+      "Subhrangsu Santra"
+    ],
+    "locator": "Opening paragraph of the concluding remarks on page sixteen, referring to Corollary Two dot Four on page three",
+    "path": "README.md",
+    "prior_credit": "Bhoria, Eyyunni, and Santra proved the generating-function identity and requested a bijective proof. They cite the On-Line Encyclopedia of Integer Sequences for the repeated-part sequence. This target uses ordinary Ferrers conjugation as the specific bijection.",
+    "revision": "6ed31e6ef00313bb4dc55177078058f72bd7f3b9",
+    "sha256": "22ab4d0a1d19f3e80d95b4afc58f72b0be00772977ee30e836ff19246f946486"
+  },
+  "source_digest": "22ab4d0a1d19f3e80d95b4afc58f72b0be00772977ee30e836ff19246f946486",
+  "sources": {
+    "README.md": {
+      "sha256": "22ab4d0a1d19f3e80d95b4afc58f72b0be00772977ee30e836ff19246f946486"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    let OneGap := {p : Nat.Partition n //\n      ((Finset.Ico 1 (p.parts.toFinset.sup id)).filter\n        (fun r => p.parts.count r = 0)).card = 1}\n    let OneDouble := {p : Nat.Partition n //\n      ∃ r : ℕ, 0 < r ∧ p.parts.count r = 2 ∧\n        ∀ s : ℕ, s ≠ r → p.parts.count s ≤ 1}\n    Nonempty {e : OneGap ≃ OneDouble //\n      (∀ p : OneGap, (e p).1 = p.1.conjugate) ∧\n      (∀ p : OneDouble, (e.symm p).1 = p.1.conjugate)}\n",
+    "state": "preparing",
+    "target_digest": "c81483ace961f0944608aa20041e0f65392b55fe96132070b5226e4df8b8200b"
+  },
+  "target_id": "proposition"
+}
