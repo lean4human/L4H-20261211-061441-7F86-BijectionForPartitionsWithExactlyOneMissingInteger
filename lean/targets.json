@@ -24,6 +24,30 @@
           "value": "这个双射解释了为什么两族分拆在每个整数规模下的计数都相等。转置把一个缺失的部件大小变成共轭分拆中相邻两个正部件相等。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty partition has maximum zero and no positive part. Both families are empty at total zero. The upper endpoint of the missing-size interval is excluded at every size.",
+        "correspondence": {
+          "conclusion": "At every size the two subtypes admit a bijection whose forward and inverse maps both have the underlying conjugate partition.",
+          "correspondence": "The cardinality of the filtered half-open interval counts absent positive sizes. The multiset count and uniqueness conditions define the repeated size. The subtype of equivalences fixes the maps on underlying partitions.",
+          "definitions": "The native ordinary partition has positive parts with multiplicities. One family has exactly one absent positive size below its largest part. The other has exactly one occurring size of multiplicity two with other occurring sizes distinct.",
+          "hypotheses": "The total size is any natural number. Both carriers use that same size. No extra threshold, parity condition or marking is imposed.",
+          "reviewer": "site-review-U1E5qwOmEFIBM-Gd8PNX9mYvABK85j43DgyuX_XlaL8",
+          "scope": "This is the ordinary partition request about Corollary Two dot Four. The authors ask for a bijective proof and the frozen formulation nominates transposition as an explicit map for the entire requested scope.",
+          "source_statement": "In version one, page sixteen asks for a bijective proof of Corollary Two dot Four. Page three identifies the two families and pages six and seven give the generating-function proof of their counting identity."
+        },
+        "dependencies": "The target uses Mathlib for natural partitions, multiset counts, finite sets, native partition conjugation and equivalence. The source generating functions establish the earlier counting identity.",
+        "domains": "The universal quantifier ranges over natural totals. The missing-size and multiplicity variables are natural part sizes and the members of each carrier are unrestricted ordinary partitions.",
+        "evidence": {
+          "audit_sha256": "3b97b52cb6483a03e63c31fbb4b68f520798fe6197470ab9749f986353df5390",
+          "owner_pull_request": 1,
+          "proposal_sha256": "efc15338e13885dbdfb3cb4aae2fdb80a94cc51928841d931bbbc96767bcff33"
+        },
+        "nonvacuity": "The source lists four members of each family at total seven. Empty carriers at total zero admit the unique empty equivalence with vacuous pointwise conditions.",
+        "preparer": "site-publication-6ed31e6ef00313bb4dc55177078058f72bd7f3b9",
+        "reviewer": "site-review-U1E5qwOmEFIBM-Gd8PNX9mYvABK85j43DgyuX_XlaL8",
+        "source_sha256": "22ab4d0a1d19f3e80d95b4afc58f72b0be00772977ee30e836ff19246f946486",
+        "target_digest": "c81483ace961f0944608aa20041e0f65392b55fe96132070b5226e4df8b8200b"
+      },
       "source": {
         "authors": [
           "Subhash Chand Bhoria",
@@ -36,7 +60,7 @@
         "revision": "6ed31e6ef00313bb4dc55177078058f72bd7f3b9",
         "sha256": "22ab4d0a1d19f3e80d95b4afc58f72b0be00772977ee30e836ff19246f946486"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c81483ace961f0944608aa20041e0f65392b55fe96132070b5226e4df8b8200b"
     }
   }

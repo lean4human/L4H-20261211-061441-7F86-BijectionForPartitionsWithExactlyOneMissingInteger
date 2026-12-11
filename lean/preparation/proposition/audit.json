@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is included by the natural-number quantifier, consistent with the page-three generating function.",
+      "clause": "ordinary-partitions-at-each-total",
+      "conclusion": "The equivalence is asserted separately within every fixed total, as the coefficientwise identity requires.",
+      "definitions": "Nat.Partition at a fixed total is the ordinary multiset partition carrier of that total.",
+      "dependencies": "Mathlib supplies the ordinary natural partition type and its size index.",
+      "hypotheses": "Part positivity and the prescribed total are provided by the native partition type.",
+      "nonvacuity": "At total seven the source lists four distinct members of each family.",
+      "quantifiers": "The leading universal quantifier ranges over every natural total, including zero.",
+      "scope_and_credit": "The carrier and total come from the ordinary partition section and Corollary Two dot Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty support has supremum zero. The interval is also empty when the largest size is one.",
+      "clause": "largest-part-and-one-missing-size",
+      "conclusion": "Cardinality equal to one selects precisely the partitions with a unique missing positive size.",
+      "definitions": "The finite support supremum is the largest part and the multiset count is the multiplicity of the indicated size.",
+      "dependencies": "The Lean definition uses the finite support, natural supremum, half-open interval, filter and multiset count.",
+      "hypotheses": "The half-open interval includes one when eligible and excludes the maximum. The filter requires multiplicity zero.",
+      "nonvacuity": "The source’s partition of seven with parts four, two and one misses exactly the size three.",
+      "quantifiers": "For every partition of the fixed total, the finite filter tests each positive size below its maximum.",
+      "scope_and_credit": "The strict upper bound and absence criterion are defined on page one and specialized to one missing size on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Absent sizes and zero have count zero, fulfilling the bound for other sizes. The empty partition has no doubled size.",
+      "clause": "exactly-one-doubled-size",
+      "conclusion": "OneDouble is exactly the repeated-part family at the same prescribed total as OneGap.",
+      "definitions": "Multiset count two gives the doubled size. A different size with positive count bounded by one occurs exactly once.",
+      "dependencies": "Mathlib’s multiset count counts all copies of a part while the partition carrier enforces positivity.",
+      "hypotheses": "The doubled size must be positive and all other sizes have count at most one, excluding any second doubled size.",
+      "nonvacuity": "The corollary lists the partition of seven with parts five, one and one as a member.",
+      "quantifiers": "A positive size is chosen existentially for each partition. The upper bound applies to every other natural size.",
+      "scope_and_credit": "The repeated-part family is stated after Corollary Two dot Four and credited there to sequence A090858.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the two carriers are empty the forward membership and pointwise equality obligations are vacuous.",
+      "clause": "forward-bijection",
+      "conclusion": "Existence of the equivalence and its pointwise forward identification give the requested size-preserving map.",
+      "definitions": "An Equiv is a bijection with an inverse and the first projection gives the underlying native partition.",
+      "dependencies": "The forward obligation uses Mathlib equivalences and the native conjugation on partitions of one total.",
+      "hypotheses": "The input satisfies the exact one-gap membership test. The codomain requires the exact doubled-size condition.",
+      "nonvacuity": "For the source example at seven, transposition sends the partition with parts four, two and one to three, two, one and one.",
+      "quantifiers": "Inside the universal total, the forward equation ranges over every member of the one-gap subtype.",
+      "scope_and_credit": "The authors request a bijective proof on page sixteen. Ferrers transposition is the map nominated in the frozen formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inverse equality is vacuous at zero, since there is no doubled-size partition of zero.",
+      "clause": "inverse-is-transposition",
+      "conclusion": "The inverse is identified with conjugation pointwise and the equivalence type supplies both inverse laws.",
+      "definitions": "The inverse of the equivalence has domain OneDouble and its first projection is the underlying partition.",
+      "dependencies": "The inverse uses Equiv symmetry and native conjugation, which is involutive on ordinary partitions.",
+      "hypotheses": "The input is constrained by the exact doubled-size predicate, and the inverse takes values in OneGap.",
+      "nonvacuity": "In the example at seven, the reverse image of three, two, one and one is four, two and one.",
+      "quantifiers": "The second pointwise equality applies to every doubled-size partition at each fixed total.",
+      "scope_and_credit": "The inverse requirement expresses the frozen choice of explicit bijection for the original request.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an empty input there are no column indices and the conjugate diagram is also empty.",
+      "clause": "definition-of-ferrers-transposition",
+      "conclusion": "The Lean equations identify both maps with native Ferrers diagram conjugation of the underlying partition.",
+      "definitions": "The conjugate has positive row lengths given by the column lengths of the input Ferrers diagram.",
+      "dependencies": "Mathlib’s native Nat.Partition.conjugate supplies Ferrers transposition on the same total.",
+      "hypotheses": "Only columns up to the largest part produce entries. Counts include every occurrence of a qualifying part.",
+      "nonvacuity": "For parts four, two and one the column lengths are three, two, one and one.",
+      "quantifiers": "The source explanation counts columns for each one-based index through the largest part of the input.",
+      "scope_and_credit": "The quoted sentence describes the frozen map that implements the general bijective proof request.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the interval and the candidate doubled-size evidence both vanish. The largest positive part is excluded from the gap test.",
+      "clause": "zero-and-part-boundaries",
+      "conclusion": "At total zero both subtypes are empty, so an empty equivalence satisfies the two pointwise equations.",
+      "definitions": "The summed positive parts give the total, the support gives the maximum and the multiset retains multiplicities.",
+      "dependencies": "Mathlib provides positivity of partition parts and the natural supremum convention for empty finite support.",
+      "hypotheses": "Missing sizes are tested only in the positive half-open interval. A doubled size requires two positive parts.",
+      "nonvacuity": "The absence of members at zero coexists with the concrete nonempty families exhibited at total seven.",
+      "quantifiers": "The natural total includes zero and the predicates range only over partitions of that fixed total.",
+      "scope_and_credit": "Corollary Two dot Two states the empty-partition convention and the series in Corollary Two dot Four starts at zero.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "efc15338e13885dbdfb3cb4aae2fdb80a94cc51928841d931bbbc96767bcff33",
+  "repository": "lean4human/L4H-20261211-061441-7F86-BijectionForPartitionsWithExactlyOneMissingInteger",
+  "reviewer_operation": "site-review-U1E5qwOmEFIBM-Gd8PNX9mYvABK85j43DgyuX_XlaL8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first paragraph of Section Four on page sixteen explicitly requests a bijective proof of Corollary Two dot Four. Pages one through three fix the strict missing-size definition and both full ordinary-partition families. Pages six and seven establish their counting identity by generating functions. The frozen target supplies Ferrers transposition as the concrete map for every total between precisely those two families, fixes its inverse pointwise, and includes the empty case. These clauses cover the carrier, the two predicates, all totals, the map and both directions.",
+  "source_digest": "22ab4d0a1d19f3e80d95b4afc58f72b0be00772977ee30e836ff19246f946486",
+  "target_id": "proposition"
+}
